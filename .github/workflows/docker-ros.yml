@@ -4,47 +4,70 @@ on:
   push:
     branches:
       - main
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
   pull_request:
     branches:
       - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
 
 jobs:
 
   ros2-humble:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: ika-rwth-aachen/docker-ros@main
         with:
           platform: amd64
           target: run
-          image-tag: ros2-humble
-          base-image: rwthika/ros2:humble
+          image-tag: humble
+          base-image: rwthika/ros2:humble-ros-base-v26.11b
           command: ros2 launch etsi_its_conversion converter.launch.py
           enable-recursive-vcs-import: 'false'
 
   ros2-jazzy:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: ika-rwth-aachen/docker-ros@main
         with:
           platform: amd64
           target: run
-          image-tag: ros2-jazzy
-          enable-push-as-latest: 'true'
-          base-image: rwthika/ros2:jazzy
+          image-tag: jazzy
+          base-image: rwthika/ros2:jazzy-ros-base-v26.11b
           rmw-implementation: rmw_zenoh_cpp
           command: ros2 launch etsi_its_conversion converter.launch.py
           enable-recursive-vcs-import: 'false'
 
   ros2-kilted:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: ika-rwth-aachen/docker-ros@main
         with:
           platform: amd64
           target: run
-          image-tag: ros2-kilted
-          base-image: rwthika/ros2:kilted
+          image-tag: kilted
+          base-image: rwthika/ros2:kilted-ros-base-v26.11b
+          rmw-implementation: rmw_zenoh_cpp
+          command: ros2 launch etsi_its_conversion converter.launch.py
+          enable-recursive-vcs-import: 'false'
+
+  ros2-lyrical:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: ika-rwth-aachen/docker-ros@main
+        with:
+          platform: amd64
+          target: run
+          image-tag: lyrical
+          enable-push-as-latest: 'true'
+          base-image: rwthika/ros2:lyrical-ros-base-v26.11b
           rmw-implementation: rmw_zenoh_cpp
           command: ros2 launch etsi_its_conversion converter.launch.py
           enable-recursive-vcs-import: 'false'
