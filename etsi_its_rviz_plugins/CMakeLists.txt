@@ -32,10 +32,6 @@ set(display_headers_to_moc
   include/displays/MAPEM/mapem_display.hpp
 )
 
-foreach(header "${display_headers_to_moc}")
-  qt5_wrap_cpp(display_moc_files "${header}")
-endforeach()
-
 set(display_source_files
   src/displays/CAM/cam_display.cpp
   src/displays/CAM/cam_render_object.cpp
@@ -49,41 +45,39 @@ set(display_source_files
 )
 
 add_library(${PROJECT_NAME} SHARED
-  ${display_moc_files}
+  ${display_headers_to_moc}
   ${display_source_files}
 )
+
+# Use the Qt version exported by RViz for meta-object generation.
+set_target_properties(${PROJECT_NAME} PROPERTIES AUTOMOC ON)
 
 target_include_directories(${PROJECT_NAME} PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include/${PROJECT_NAME}>
-  ${Qt5Widgets_INCLUDE_DIRS}
 )
 
 target_link_libraries(${PROJECT_NAME} PUBLIC
   rviz_ogre_vendor::OgreMain
   rviz_ogre_vendor::OgreOverlay
+  rclcpp::rclcpp
+  ${etsi_its_cam_msgs_TARGETS}
+  ${etsi_its_cam_ts_msgs_TARGETS}
+  ${etsi_its_cpm_ts_msgs_TARGETS}
+  ${etsi_its_denm_msgs_TARGETS}
+  ${etsi_its_denm_ts_msgs_TARGETS}
+  ${etsi_its_mapem_ts_msgs_TARGETS}
+  ${etsi_its_spatem_ts_msgs_TARGETS}
+  ${etsi_its_msgs_utils_TARGETS}
+  rviz_common::rviz_common
+  rviz_default_plugins::rviz_default_plugins
+  rviz_rendering::rviz_rendering
+  tf2::tf2
+  ${tf2_geometry_msgs_TARGETS}
+  tf2_ros::tf2_ros
 )
 
 pluginlib_export_plugin_description_file(rviz_common plugins_description.xml)
-
-ament_target_dependencies(${PROJECT_NAME}
-  PUBLIC
-  rclcpp
-  etsi_its_cam_msgs
-  etsi_its_cam_ts_msgs
-  etsi_its_cpm_ts_msgs
-  etsi_its_denm_msgs
-  etsi_its_denm_ts_msgs
-  etsi_its_mapem_ts_msgs
-  etsi_its_spatem_ts_msgs
-  etsi_its_msgs_utils
-  rviz_common
-  rviz_default_plugins
-  rviz_rendering
-  tf2
-  tf2_geometry_msgs
-  tf2_ros
-)
 
 ament_export_targets(${PROJECT_NAME} HAS_LIBRARY_TARGET)
 
@@ -129,6 +123,4 @@ install(
   DESTINATION share/${PROJECT_NAME}/icons/classes
 )
 
-ament_package(
-  CONFIG_EXTRAS ${PROJECT_NAME}-extras.cmake
-)
+ament_package()
