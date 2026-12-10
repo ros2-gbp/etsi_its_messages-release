@@ -1,5 +1,6 @@
 #include <gtest/gtest.h>
 #include <cmath>
+#include <cstdint>
 #include <random>
 
 #include <etsi_its_cam_msgs/msg/cam.hpp>
@@ -20,6 +21,9 @@
 #include <etsi_its_mapem_ts_msgs/msg/mapem.hpp>
 #include <etsi_its_msgs_utils/mapem_ts_access.hpp>
 
+#include <etsi_its_rtcmem_ts_msgs/msg/rtcmem.hpp>
+#include <etsi_its_msgs_utils/rtcmem_ts_access.hpp>
+
 #include <etsi_its_spatem_ts_msgs/msg/spatem.hpp>
 #include <etsi_its_msgs_utils/spatem_ts_access.hpp>
 
@@ -28,8 +32,8 @@ double randomDouble(double min, double max) {
   std::uniform_real_distribution<double> uniform_distribution_double(min, max);
   return uniform_distribution_double(random_engine);
 }
-int randomInt(int min, int max) {
-  std::uniform_int_distribution<int> uniform_distribution_int(min, max);
+int64_t randomInt(int64_t min, int64_t max) {
+  std::uniform_int_distribution<int64_t> uniform_distribution_int(min, max);
   return uniform_distribution_int(random_engine);
 }
 
@@ -52,6 +56,9 @@ namespace denm_ts_msgs = etsi_its_denm_ts_msgs::msg;
 
 namespace mapem_ts_msgs = etsi_its_mapem_ts_msgs::msg;
 #include <impl/test_mapem_ts_access.cpp>
+
+namespace rtcmem_ts_msgs = etsi_its_rtcmem_ts_msgs::msg;
+#include <impl/test_rtcmem_ts_access.cpp>
 
 namespace spatem_ts_msgs = etsi_its_spatem_ts_msgs::msg;
 #include <impl/test_spatem_ts_access.cpp>
