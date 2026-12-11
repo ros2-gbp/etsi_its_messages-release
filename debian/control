@@ -1,0 +1,12 @@
+Source: ros-lyrical-etsi-its-conversion-srvs
+Section: misc
+Priority: optional
+Maintainer: "Jean-Pierre Busch" <jean-pierre.busch@rwth-aachen.de>
+Build-Depends: debhelper (>= 9.0.0), ros-lyrical-etsi-its-cam-msgs, ros-lyrical-etsi-its-cam-ts-msgs, ros-lyrical-etsi-its-cpm-ts-msgs, ros-lyrical-etsi-its-denm-msgs, ros-lyrical-etsi-its-denm-ts-msgs, ros-lyrical-etsi-its-ivim-ts-msgs, ros-lyrical-etsi-its-mapem-ts-msgs, ros-lyrical-etsi-its-mcm-uulm-msgs, ros-lyrical-etsi-its-rtcmem-ts-msgs, ros-lyrical-etsi-its-spatem-ts-msgs, ros-lyrical-etsi-its-vam-ts-msgs, ros-lyrical-rosidl-default-generators, ros-lyrical-udp-msgs, ros-lyrical-ros-workspace, ros-lyrical-rosidl-typesupport-fastrtps-c, ros-lyrical-rosidl-typesupport-fastrtps-cpp
+Homepage: https://index.ros.org/p/etsi_its_conversion_srvs/#lyrical
+Standards-Version: 3.9.2
+
+Package: ros-lyrical-etsi-its-conversion-srvs
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, ros-lyrical-etsi-its-cam-msgs, ros-lyrical-etsi-its-cam-ts-msgs, ros-lyrical-etsi-its-cpm-ts-msgs, ros-lyrical-etsi-its-denm-msgs, ros-lyrical-etsi-its-denm-ts-msgs, ros-lyrical-etsi-its-ivim-ts-msgs, ros-lyrical-etsi-its-mapem-ts-msgs, ros-lyrical-etsi-its-mcm-uulm-msgs, ros-lyrical-etsi-its-rtcmem-ts-msgs, ros-lyrical-etsi-its-spatem-ts-msgs, ros-lyrical-etsi-its-vam-ts-msgs, ros-lyrical-rosidl-default-runtime, ros-lyrical-udp-msgs, ros-lyrical-ros-workspace
+Description: Services to convert ROS messages to and from ASN.1-encoded ETSI ITS messages
