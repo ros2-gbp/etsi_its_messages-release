@@ -1,0 +1,12 @@
+Source: ros-lyrical-etsi-its-rviz-plugins
+Section: misc
+Priority: optional
+Maintainer: "Jean-Pierre Busch" <jean-pierre.busch@rwth-aachen.de>
+Build-Depends: debhelper (>= 9.0.0), python3-pyproj, qt6-base-dev, ros-lyrical-ament-cmake, ros-lyrical-etsi-its-cam-msgs, ros-lyrical-etsi-its-cam-ts-msgs, ros-lyrical-etsi-its-cpm-ts-msgs, ros-lyrical-etsi-its-denm-msgs, ros-lyrical-etsi-its-denm-ts-msgs, ros-lyrical-etsi-its-mapem-ts-msgs, ros-lyrical-etsi-its-msgs-utils, ros-lyrical-etsi-its-spatem-ts-msgs, ros-lyrical-pluginlib, ros-lyrical-rclcpp, ros-lyrical-ros-environment, ros-lyrical-rviz-common, ros-lyrical-rviz-default-plugins, ros-lyrical-rviz-ogre-vendor, ros-lyrical-rviz-rendering, ros-lyrical-tf2, ros-lyrical-tf2-geometry-msgs, ros-lyrical-tf2-ros, ros-lyrical-ros-workspace
+Homepage: https://index.ros.org/p/etsi_its_rviz_plugins/#lyrical
+Standards-Version: 3.9.2
+
+Package: ros-lyrical-etsi-its-rviz-plugins
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, libqt6core6t64, libqt6gui6, libqt6opengl6, libqt6widgets6, python3-pyproj, ros-lyrical-etsi-its-cam-msgs, ros-lyrical-etsi-its-cam-ts-msgs, ros-lyrical-etsi-its-cpm-ts-msgs, ros-lyrical-etsi-its-denm-msgs, ros-lyrical-etsi-its-denm-ts-msgs, ros-lyrical-etsi-its-mapem-ts-msgs, ros-lyrical-etsi-its-msgs-utils, ros-lyrical-etsi-its-spatem-ts-msgs, ros-lyrical-pluginlib, ros-lyrical-rclcpp, ros-lyrical-ros-environment, ros-lyrical-rviz-common, ros-lyrical-rviz-default-plugins, ros-lyrical-rviz-ogre-vendor, ros-lyrical-rviz-rendering, ros-lyrical-rviz-satellite, ros-lyrical-rviz2, ros-lyrical-tf2, ros-lyrical-tf2-geometry-msgs, ros-lyrical-tf2-ros, ros-lyrical-ros-workspace
+Description: RViz plugins for etsi_its_messages
