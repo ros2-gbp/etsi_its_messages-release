@@ -1,0 +1,12 @@
+Source: ros-lyrical-etsi-its-msgs-utils
+Section: misc
+Priority: optional
+Maintainer: "Jean-Pierre Busch" <jean-pierre.busch@rwth-aachen.de>
+Build-Depends: debhelper (>= 9.0.0), libgeographiclib-dev, ros-lyrical-ament-cmake, ros-lyrical-ament-cmake-gtest <!nocheck>, ros-lyrical-etsi-its-msgs, ros-lyrical-geometry-msgs, ros-lyrical-tf2-geometry-msgs, ros-lyrical-ros-workspace
+Homepage: https://index.ros.org/p/etsi_its_msgs_utils/#lyrical
+Standards-Version: 3.9.2
+
+Package: ros-lyrical-etsi-its-msgs-utils
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, libgeographiclib-dev, ros-lyrical-etsi-its-msgs, ros-lyrical-geometry-msgs, ros-lyrical-tf2-geometry-msgs, ros-lyrical-ros-workspace
+Description: ROS messages and utility functions for ETSI ITS messages
