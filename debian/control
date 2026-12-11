@@ -1,0 +1,12 @@
+Source: ros-lyrical-etsi-its-rtcmem-ts-conversion
+Section: misc
+Priority: optional
+Maintainer: "Jean-Pierre Busch" <jean-pierre.busch@rwth-aachen.de>
+Build-Depends: debhelper (>= 9.0.0), ros-lyrical-ament-cmake, ros-lyrical-etsi-its-primitives-conversion, ros-lyrical-etsi-its-rtcmem-ts-coding, ros-lyrical-etsi-its-rtcmem-ts-msgs, ros-lyrical-ros-workspace
+Homepage: https://index.ros.org/p/etsi_its_rtcmem_ts_conversion/#lyrical
+Standards-Version: 3.9.2
+
+Package: ros-lyrical-etsi-its-rtcmem-ts-conversion
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, ros-lyrical-etsi-its-primitives-conversion, ros-lyrical-etsi-its-rtcmem-ts-coding, ros-lyrical-etsi-its-rtcmem-ts-msgs, ros-lyrical-ros-workspace
+Description: Conversion functions for converting ROS messages to and from ASN.1-encoded ETSI ITS RTCMEMs (TS)
