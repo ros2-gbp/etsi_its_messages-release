@@ -1,0 +1,8 @@
+ros-lyrical-etsi-its-rtcmem-ts-conversion (3.6.0-1trixie) trixie; urgency=high
+
+  * Merge pull request #127 <https://github.com/ika-rwth-aachen/etsi_its_messages/issues/127> from virtual-vehicle/feature/rtcmem_ts
+  * Contributors: Lennart Reiher
+
+ -- "Jean-Pierre Busch" <jean-pierre.busch@rwth-aachen.de>  Wed, 09 Dec 2026 23:00:00 -0000
+
+
