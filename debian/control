@@ -1,0 +1,12 @@
+Source: ros-lyrical-etsi-its-coding
+Section: misc
+Priority: optional
+Maintainer: "Jean-Pierre Busch" <jean-pierre.busch@rwth-aachen.de>
+Build-Depends: debhelper (>= 9.0.0), ros-lyrical-ament-cmake, ros-lyrical-etsi-its-cam-coding, ros-lyrical-etsi-its-cam-ts-coding, ros-lyrical-etsi-its-cpm-ts-coding, ros-lyrical-etsi-its-denm-coding, ros-lyrical-etsi-its-denm-ts-coding, ros-lyrical-etsi-its-ivim-ts-coding, ros-lyrical-etsi-its-mapem-ts-coding, ros-lyrical-etsi-its-rtcmem-ts-coding, ros-lyrical-etsi-its-spatem-ts-coding, ros-lyrical-etsi-its-vam-ts-coding, ros-lyrical-ros-workspace
+Homepage: https://index.ros.org/p/etsi_its_coding/#lyrical
+Standards-Version: 3.9.2
+
+Package: ros-lyrical-etsi-its-coding
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, ros-lyrical-etsi-its-cam-coding, ros-lyrical-etsi-its-cam-ts-coding, ros-lyrical-etsi-its-cpm-ts-coding, ros-lyrical-etsi-its-denm-coding, ros-lyrical-etsi-its-denm-ts-coding, ros-lyrical-etsi-its-ivim-ts-coding, ros-lyrical-etsi-its-mapem-ts-coding, ros-lyrical-etsi-its-rtcmem-ts-coding, ros-lyrical-etsi-its-spatem-ts-coding, ros-lyrical-etsi-its-vam-ts-coding, ros-lyrical-ros-workspace
+Description: C++ compatible C source code for ETSI ITS messages generated from ASN.1 using asn1c
